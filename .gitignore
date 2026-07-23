@@ -1,0 +1,6 @@
+/review-repos/
+/logs/
+*.draft-review.json
+*.draft-review.md
+*.posted.json
+*.stale.json

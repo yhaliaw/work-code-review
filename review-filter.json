@@ -1,0 +1,13 @@
+{
+  "verdict": {
+    "false_positive_if": {
+      "correctness_below": 40,
+      "relevance_below": 30
+    },
+    "real_requires": {
+      "correctness_min": 70,
+      "relevance_min": 60,
+      "impact_min": 40
+    }
+  }
+}
