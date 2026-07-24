@@ -78,12 +78,23 @@ updated to each new machine's actual install paths.
    already has to `work` (verified working, key-based, no reverse trust
    needed). It then checks for pending drafts exactly as today, and launches
    the tmux + `claude` `/post-reviews` session if any exist.
-3. Sync is **one-way, pull-only, drafts-only**. Raw reviewer/verifier
-   reports and `*.otel.jsonl` traces stay on `work` — `post-reviews` never
-   reads them. Posted/stale renames (`*.posted.json` / `*.stale.json`) stay
-   local to this machine and are never pushed back: nightly's skip-logic
-   already keys off GitHub's own notification and review state via `gh`,
-   never off local draft files, so the two copies never need to reconcile.
+3. Sync is **one-way, pull-only** for fetching new drafts, **drafts-only**.
+   Raw reviewer/verifier reports and `*.otel.jsonl` traces stay on `work` —
+   `post-reviews` never reads them.
+4. **Revised 2026-07-24:** resolutions push back. When `post-reviews` renames
+   a draft here to `*.posted.json` or `*.stale.json`, it also pushes that
+   same rename to the identically-named file on `work` (a targeted
+   `ssh work mv`, not a content sync — `work`'s copy is never read again once
+   resolved). The original design assumed this was unnecessary because
+   nightly's skip-logic keys off live GitHub review state via `gh`, not local
+   draft files — true for *posted* drafts (GitHub now shows the review, so
+   nightly naturally skips it next run), but false for *discarded* ones:
+   discarding a draft here doesn't change anything on GitHub, so without the
+   push-back `work`'s original `*.draft-review.json` never gets renamed,
+   the next morning's pull re-fetches the exact same file under its original
+   name, and the same draft resurfaces as pending indefinitely. Confirmed
+   live on 2026-07-24: a discarded PR #808 draft kept reappearing until the
+   push-back was added.
 
 ## Explorer redesign: on-demand checkout
 
