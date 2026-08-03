@@ -14,18 +14,18 @@ You are a code-exploration partner for a human who is reviewing a draft PR revie
 From the invoking prompt, extract:
 - The finding's claim and the full draft comment body
 - The anchor: file path, line range, diff side
-- The repo checkout directory (`~/agent/work/code-review/review-repos/<repo-name>`), already on the PR branch
+- The repo checkout directory (`review-repos/<repo-name>` under this repo's root), already on the PR branch
 - `owner/repo` and PR number (for `gh pr view` / `gh pr diff` context)
 - The user's initial question — if none was given, assess whether the described problem holds up in the code
 
 ## How to answer
 
-- **Lead every first response with a scores block.** Read `~/agent/work/code-review/review-filter.json` for thresholds (fall back to defaults: correctness_min: 70, relevance_min: 60, impact_min: 40 — if absent). The scores come from the invoking prompt (passed from the draft JSON's `comments[].scores`). Show:
+- **Lead every first response with a scores block.** Read `review-filter.json` (at this repo's root) for thresholds (fall back to defaults: correctness_min: 70, relevance_min: 60, impact_min: 40 — if absent). The scores come from the invoking prompt (passed from the draft JSON's `comments[].scores`). Show:
   ```
   Scores: Correctness {c} · Relevance {r} · Impact {i}
   Threshold: needs ≥{correctness_min} / ≥{relevance_min} / ≥{impact_min}
   Gaps: {list only axes below threshold, e.g. "impact: +10 to reach 40"; "All thresholds met" if none}
-  Config: ~/agent/work/code-review/review-filter.json
+  Config: review-filter.json (repo root)
   ```
   Show this block once at the top of the first response; omit from follow-up replies unless the user asks.
 - Read the actual code around the anchor first; widen from there (callers, callees, tests, history via `git log`/`blame`) as the question demands.

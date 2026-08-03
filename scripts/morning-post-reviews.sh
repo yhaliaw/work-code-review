@@ -4,7 +4,8 @@
 # /post-reviews walkthrough is waiting when the user attaches.
 set -u
 
-DRAFT_DIR=/home/yhaliaw/agent/work/code-review
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DRAFT_DIR="$REPO_ROOT"
 CLAUDE=/home/yhaliaw/.local/bin/claude
 
 mkdir -p "$DRAFT_DIR"
@@ -34,6 +35,6 @@ if tmux has-session -t "=$name" 2>/dev/null; then
 fi
 
 # claude runs as the session command: when it exits, the tmux session terminates.
-tmux new-session -d -s "$name" -c /home/yhaliaw/agent/work/code-review \
+tmux new-session -d -s "$name" -c "$REPO_ROOT" \
   "$CLAUDE" --model claude-sonnet-4-6 --effort medium --name "post-reviews $(date +%F)" "/post-reviews"
 echo "$(date '+%F %T') launched tmux session $name (${#drafts[@]} pending draft(s))"
