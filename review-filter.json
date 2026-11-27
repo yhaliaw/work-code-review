@@ -9,5 +9,21 @@
       "relevance_min": 60,
       "impact_min": 40
     }
+  },
+  "always_review": {
+    "repos": [
+      "canonical/github-runner-operator",
+      "canonical/github-runner-operators",
+      "canonical/github-runner-image-builder-operator",
+      "canonical/jenkins-agent-operator",
+      "canonical/jenkins-k8s-operator"
+    ]
+  },
+  "limits": {
+    "max_reviews_per_run": 5,
+    "min_changed_lines": 20
+  },
+  "skip": {
+    "draft_prs": true
   }
 }

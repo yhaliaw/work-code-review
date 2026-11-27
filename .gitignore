@@ -1,6 +1,11 @@
 /review-repos/
 /logs/
+/agent-memory/
 *.draft-review.json
 *.draft-review.md
 *.posted.json
 *.stale.json
+*.stale.md
+*.verified.md
+*.otel.jsonl
+[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9].*.md
