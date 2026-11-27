@@ -6,7 +6,7 @@ set -u
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DRAFT_DIR="$REPO_ROOT"
-CLAUDE=/home/yhaliaw/.local/bin/claude
+CLAUDE=$HOME/.local/bin/claude
 
 mkdir -p "$DRAFT_DIR"
 
@@ -36,5 +36,5 @@ fi
 
 # claude runs as the session command: when it exits, the tmux session terminates.
 tmux new-session -d -s "$name" -c "$REPO_ROOT" \
-  "$CLAUDE" --model claude-sonnet-4-6 --effort medium --name "post-reviews $(date +%F)" "/post-reviews"
+  "$CLAUDE" --model claude-sonnet-5-5 --effort medium --name "post-reviews $(date +%F)" "/post-reviews"
 echo "$(date '+%F %T') launched tmux session $name (${#drafts[@]} pending draft(s))"
